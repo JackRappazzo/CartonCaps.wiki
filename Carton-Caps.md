@@ -1,4 +1,4 @@
-# Carton Caps
+# Overview
 
 Welcome to CartonCaps! This project's mission is help schools by allowing our users to purchase every day items with some of the proceeds going to the schools of their choice.
 
