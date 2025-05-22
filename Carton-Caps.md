@@ -35,8 +35,9 @@ Referrals that meet the following criteria will be marked complete
 - Referred user and at least two others registered during the same session as the referring user
 
 ### Process
-Once daily an automated job will start, queuing one message for each user that has pending referrals. ** NOT IMPLEMENTED **
-A worker will process this message by retrieving the user and its referrals. It will then:
+Once daily an automated job will start, queuing one message for each user that has pending referrals. **NOT IMPLEMENTED**
+
+A worker will process this message by retrieving the user and its referrals. It will then (See: [UserReferralProcessor.cs](http://github.com/JackRappazzo/CartonCaps/blob/main/CartonCaps.ReferralAudit.Core/Services/UserReferralProcessor.cs)
 - Evaluate and filter out referrals that NeedsAudit.
 - Evaluate and mark complete referrals that meet the acceptance criteria
 - Update the NeedsAudit referral states
