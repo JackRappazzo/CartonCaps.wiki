@@ -23,7 +23,7 @@ Authorization: Bearer <jwt-here>
 The [[login]] endpoint, as part of its response will return a JWT and a `RefreshToken`. When the JWT is expired the `RefreshToken` can be used to generate a new JWT by accessing the [[refresh]] endpoint. The `RefreshToken` is returned and transmitted as a secure, http-only cookie value.
 
 ## Omissions
-There are three things that would normally be part of a project like this that I have omitted for time:
+There are two things that would normally be part of a project like this that I have omitted for time:
 
 - Caching
 - Audit processing job
