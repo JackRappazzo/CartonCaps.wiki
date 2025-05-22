@@ -45,14 +45,22 @@ A worker will process this message by retrieving the user and its referrals. It 
 
 All criteria are configurable
 
-(See: [UserReferralProcessor.cs](http://github.com/JackRappazzo/CartonCaps/blob/main/CartonCaps.ReferralAudit.Core/Services/UserReferralProcessor.cs)
+(See: [UserReferralProcessor.cs](http://github.com/JackRappazzo/CartonCaps/blob/main/CartonCaps.ReferralAudit.Core/Services/UserReferralProcessor.cs))
 
 ## Omissions
-There are two things that would normally be part of a project like this that I have omitted for time:
+These are the main things I have omitted due to the nature of a mock project that would not be omitted in a real project:
 
-- Caching
-- Audit processing job
+#### Caching
+I wanted to focus on the fundamentals of this project and decided to omit caching. In a real world scenario we would likely have a cache in front of some of these retrievals. Most notably when fetching the referred users (short TTL cache) and resolving deferred deep links (longer TTL cache)
 
-I omitted caching so I could just focus on the fundamentals of this project. In a full deployment with a production load I anticipate caching things such as deferred link lookup responses and referral states.
 
+#### Metrics gathering 
+Each endpoint and service would require metrics to be gathered so we can evaluate both usage and the health of our application. Grafana is a good tool for viewing this data. Alarm thresholds are also important so we can be actively told when something is amiss. For example if we start failing each of our calls to resolve a deferred link we should be notified.
+
+#### Audit processing job
 My plan for mitigating referral abuse involves a background job. I implemented the workers for this job but nothing else.
+The general strategy would be a task runner (Hangfire, hell even windows scheduler can do it in a windows environment) would start an orchestrator program. Something serverless (Lambda or the Azure equivalent) is acceptable for this.
+
+The orchestrators job is to queue messages for workers to process. In our case each message would contain the user Guid of a user who has pending referrals. These queued messages (likely in a queueing service such as AWS SQS) would then be handled by our worker ([UserReferralProcessor.cs](http://github.com/JackRappazzo/CartonCaps/blob/main/CartonCaps.ReferralAudit.Core/Services/UserReferralProcessor.cs)). Again, serverless for the worker is a good idea. Lambda especially since scaling is easy.
+
+The advantage here is as the user base grows we can meet the scale of how many referrals need to be processed in a day. We can have just one worker going one at a time, or we can have many workers scaling with the queue size. Since referrals are a one-to-many relationship (Each user can have many referrals but can only be referred once) we have little chance of data contention
