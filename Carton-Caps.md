@@ -47,6 +47,26 @@ All criteria are configurable
 
 (See: [UserReferralProcessor.cs](http://github.com/JackRappazzo/CartonCaps/blob/main/CartonCaps.ReferralAudit.Core/Services/UserReferralProcessor.cs))
 
+## Testing
+There are two test projects included. Integrations and UnitTests. Both of these projects use [LeapingGorilla's BDD testing library](https://github.com/LeapingGorillaLTD/Testing).
+
+BDD (or [Behavior-Driven Development](https://en.wikipedia.org/wiki/Behavior-driven_development)) is a methodology in testing that focuses testing on desired behavior and natural language. I've found that it makes tests easier to read after the fact, easier to reason about while writing, and easier to define what needs to be tested.
+
+I won't give a full tutorial here, but the basic format of it is a series of "Given", "When", and "Then" statements. For example, 
+- Given the user has a pending referral, 
+- When the referral service's Get Referrals method is called, 
+- Then it should return the pending referral.
+
+You'll also see a lot of "WhenTestingWith" named classes. These build up the tests, removing a lot of repetition in mocking dependencies etc. In the end, a good set of BDD tests should be readable without having to dig into test cases. Developers can also determine how a class works and what its purpose is just from reading these tests.
+
+### Unit Tests
+These tests are what you would expect. Testing multiple scenarios for each class. Sometimes a test is named "GivenHappyPath". This is just my shorthand for a test that is testing the main route, often when there are not that many possible scenarios.
+
+### Integration Tests
+The integration test project builds a mock web service in the background and runs against the actual controllers. The purpose of these tests is to test controllers specifically, so they make generous assumptions about the services in those controllers. The services are covered by the unit tests and do not need their logic re-tested here.
+
+There are no persistence layer tests in this project. If there was a _real_ persistence layer then another set of integration tests would exist, testing against a real database.
+
 ## Omissions
 These are the main things I have omitted due to the nature of a mock project that would not be omitted in a real project:
 
