@@ -12,7 +12,8 @@ I anticipate a project like this would be running in a relational database such 
 
 ### Authentication
 There is no authentication as part of this sample project.
-If this were real:
+
+**If this were real:**
 
 Authenticated endpoints rely on a JWT supplied through the bearer header. [[https://jwt.io/introduction]]
 
