@@ -2,7 +2,7 @@
 
 Welcome to CartonCaps! This project's mission is help schools by allowing our users to purchase every day items with some of the proceeds going to the schools of their choice.
 
-This API service is focused on enabling users to refer their friends to our service
+This API service is focused on enabling users to refer their friends to our service. For endpoint specs see [https://github.com/JackRappazzo/CartonCaps](https://github.com/JackRappazzo/CartonCaps)
 
 ## Infrastructure
 This is a REST API built on dotnet 8. See: [https://learn.microsoft.com/en-us/dotnet/](https://learn.microsoft.com/en-us/dotnet/). This is a mock project with mock data stores. It is easily deployed as part of a distributed environment or locally.
