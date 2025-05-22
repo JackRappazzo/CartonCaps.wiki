@@ -7,8 +7,23 @@ This API service is focused on enabling users to refer their friends to our serv
 ## Infrastructure
 This is a REST API built on dotnet 8 [[https://learn.microsoft.com/en-us/dotnet/|See: Documentation]]. This is a mock project with mock data stores. It is easily deployed as part of a distributed environment or locally.
 
-### Omissions
-There are two things that would normally be part of a project like this that I have omitted for time:
+### Database
+I anticipate a project like this would be running in a relational database such as MySQL, Postgres, MSSQL. Depending on volume we may move some things into a NoSQL server (such as detailed purchase histories, certain kinds of logs).
+
+### Authentication
+There is no authentication as part of this sample project.
+If this were real:
+
+Authenticated endpoints rely on a JWT supplied through the bearer header. [[https://jwt.io/introduction]]
+
+```
+Authorization: Bearer <jwt-here>
+```
+
+The [[login]] endpoint, as part of its response will return a JWT and a `RefreshToken`. When the JWT is expired the `RefreshToken` can be used to generate a new JWT by accessing the [[refresh]] endpoint. The `RefreshToken` is returned and transmitted as a secure, http-only cookie value.
+
+## Omissions
+There are three things that would normally be part of a project like this that I have omitted for time:
 
 - Caching
 - Audit processing job
