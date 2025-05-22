@@ -37,11 +37,12 @@ Referrals that meet the following criteria will be marked complete
 ### Process
 Once daily an automated job will start, queuing one message for each user that has pending referrals. **NOT IMPLEMENTED**
 
-A worker will process this message by retrieving the user and its referrals. It will then (See: [UserReferralProcessor.cs](http://github.com/JackRappazzo/CartonCaps/blob/main/CartonCaps.ReferralAudit.Core/Services/UserReferralProcessor.cs)
+A worker will process this message by retrieving the user and its referrals. It will then:
 - Evaluate and filter out referrals that NeedsAudit.
 - Evaluate and mark complete referrals that meet the acceptance criteria
 - Update the NeedsAudit referral states
 - Update any Completed referral states
+(See: [UserReferralProcessor.cs](http://github.com/JackRappazzo/CartonCaps/blob/main/CartonCaps.ReferralAudit.Core/Services/UserReferralProcessor.cs)
 
 ## Omissions
 There are two things that would normally be part of a project like this that I have omitted for time:
@@ -52,4 +53,3 @@ There are two things that would normally be part of a project like this that I h
 I omitted caching so I could just focus on the fundamentals of this project. In a full deployment with a production load I anticipate caching things such as deferred link lookup responses and referral states.
 
 My plan for mitigating referral abuse involves a background job. I implemented the workers for this job but nothing else.
-
