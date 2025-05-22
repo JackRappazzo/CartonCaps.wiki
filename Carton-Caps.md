@@ -5,7 +5,7 @@ Welcome to CartonCaps! This project's mission is help schools by allowing our us
 This API service is focused on enabling users to refer their friends to our service
 
 ## Infrastructure
-This is a REST API built on dotnet 8 [[https://learn.microsoft.com/en-us/dotnet/|See: Documentation]]. This is a mock project with mock data stores. It is easily deployed as part of a distributed environment or locally.
+This is a REST API built on dotnet 8 [[https://learn.microsoft.com/en-us/dotnet/|See: Documentation](https://learn.microsoft.com/en-us/dotnet/)]. This is a mock project with mock data stores. It is easily deployed as part of a distributed environment or locally.
 
 ### Database
 I anticipate a project like this would be running in a relational database such as MySQL, Postgres, MSSQL. Depending on volume we may move some things into a NoSQL server (such as detailed purchase histories, certain kinds of logs).
