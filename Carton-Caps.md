@@ -22,6 +22,24 @@ Authorization: Bearer <jwt-here>
 
 The [[login]] endpoint, as part of its response will return a JWT and a `RefreshToken`. When the JWT is expired the `RefreshToken` can be used to generate a new JWT by accessing the [[refresh]] endpoint. The `RefreshToken` is returned and transmitted as a secure, http-only cookie value.
 
+## Referral Audit
+Since referrals need to be protected from abuse we have implemented a semi-automated process for clearing and auditing
+
+### Criteria to be marked "Complete"
+Referrals that meet the following criteria will be marked complete
+- Referred user has logged in at least once after at least one day has passed
+- Referred user has spent at least 10 USD
+
+### Criteria to be marked "NeedsAudit"
+- Referred user and at least two others registered on the same IP Address as the referring user
+- Referred user and at least two others registered during the same session as the referring user
+
+### Process
+Once daily an automated job will start, queuing one message for each user that has pending referrals. ** NOT IMPLEMENTED **
+A worker will process this message by retrieving the user and its referrals. It will then:
+- Evaluate and filter out referrals that NeedsAudit.
+- Evaluate and mark complete referrals that meet the criteria [[### Criteria]]
+
 ## Omissions
 There are two things that would normally be part of a project like this that I have omitted for time:
 
